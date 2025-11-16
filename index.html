@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>واي فاي للألعاب - اتصال فائق السرعة للاعبين</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap"
+		rel="stylesheet">
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			font-family: 'Tajawal', sans-serif;
+		}
+
+		:root {
+			--primary: #8A2BE2;
+			--secondary: #4B0082;
+			--accent: #FF6B6B;
+			--dark: #1a1a2e;
+			--light: #f8f9fa;
+			--gray: #6c757d;
+		}
+
+		body {
+			background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+			color: var(--light);
+			line-height: 1.6;
+			overflow-x: hidden;
+		}
+
+		.container {
+			width: 100%;
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 0 20px;
+		}
+
+		/* Header Styles */
+		header {
+			background: rgba(26, 26, 46, 0.95);
+			backdrop-filter: blur(10px);
+			position: fixed;
+			width: 100%;
+			z-index: 1000;
+			box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+		}
+
+		.header-container {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 15px 0;
+		}
+
+		.logo {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.logo-icon {
+			color: var(--accent);
+			font-size: 28px;
+		}
+
+		.logo-text {
+			font-size: 24px;
+			font-weight: 700;
+			background: linear-gradient(to left, var(--primary), var(--secondary));
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+		}
+
+		.nav-menu {
+			display: flex;
+			list-style: none;
+			gap: 30px;
+		}
+
+		.nav-link {
+			color: var(--light);
+			text-decoration: none;
+			font-weight: 500;
+			transition: all 0.3s ease;
+			position: relative;
+		}
+
+		.nav-link:hover {
+			color: var(--accent);
+		}
+
+		.nav-link::after {
+			content: '';
+			position: absolute;
+			bottom: -5px;
+			right: 0;
+			width: 0;
+			height: 2px;
+			background: var(--accent);
+			transition: width 0.3s ease;
+		}
+
+		.nav-link:hover::after {
+			width: 100%;
+		}
+
+		.header-actions {
+			display: flex;
+			gap: 15px;
+		}
+
+		.btn {
+			padding: 10px 20px;
+			border-radius: 30px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			border: none;
+			font-size: 16px;
+		}
+
+		.btn-outline {
+			background: transparent;
+			border: 2px solid var(--secondary);
+			color: var(--light);
+		}
+
+		.btn-primary {
+			background: linear-gradient(to left, var(--primary), var(--secondary));
+			color: white;
+			box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);
+		}
+
+		.btn-small {
+			padding: 8px 16px;
+			font-size: 14px;
+		}
+
+		.btn:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 7px 20px rgba(138, 43, 226, 0.6);
+		}
+
+		.menu-toggle {
+			display: none;
+			font-size: 24px;
+			cursor: pointer;
+		}
+
+		/* Hero Section */
+		.hero {
+			padding: 180px 0 100px;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.hero-bg {
+			position: absolute;
+			top: 0;
+			right: 0;
+			width: 100%;
+			height: 100%;
+			background: radial-gradient(circle at top left, rgba(138, 43, 226, 0.3), transparent 50%),
+				radial-gradient(circle at bottom right, rgba(75, 0, 130, 0.3), transparent 50%);
+			z-index: -1;
+		}
+
+		.hero-content {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 50px;
+			align-items: center;
+		}
+
+		.hero-text h1 {
+			font-size: 3.5rem;
+			margin-bottom: 20px;
+			line-height: 1.2;
+		}
+
+		.hero-text p {
+			font-size: 1.2rem;
+			margin-bottom: 30px;
+			color: #e0e0e0;
+		}
+
+		.hero-btns {
+			display: flex;
+			gap: 15px;
+			flex-wrap: wrap;
+		}
+
+		.hero-image {
+			position: relative;
+			text-align: center;
+			height: 400px;
+			overflow: hidden;
+			border-radius: 20px;
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+		}
+
+		.carousel {
+			position: relative;
+			width: 100%;
+			height: 100%;
+			border-radius: 20px;
+			overflow: hidden;
+		}
+
+		.carousel-inner {
+			position: relative;
+			width: 100%;
+			height: 100%;
+		}
+
+		.carousel-item {
+			position: absolute;
+			top: 0;
+			right: 0;
+			width: 100%;
+			height: 100%;
+			opacity: 0;
+			transition: opacity 1s ease-in-out;
+			background-size: cover;
+			background-position: center;
+		}
+
+		.carousel-item.active {
+			opacity: 1;
+		}
+
+		.carousel-controls {
+			position: absolute;
+			bottom: 20px;
+			right: 50%;
+			transform: translateX(50%);
+			display: flex;
+			gap: 10px;
+			z-index: 10;
+		}
+
+		.carousel-indicator {
+			width: 12px;
+			height: 12px;
+			border-radius: 50%;
+			background: rgba(255, 255, 255, 0.5);
+			cursor: pointer;
+			transition: all 0.3s ease;
+		}
+
+		.carousel-indicator.active {
+			background: var(--accent);
+			transform: scale(1.2);
+		}
+
+		/* Games Section */
+		.games {
+			padding: 100px 0;
+			background: rgba(26, 26, 46, 0.7);
+		}
+
+		.section-title {
+			text-align: center;
+			margin-bottom: 60px;
+		}
+
+		.section-title h2 {
+			font-size: 2.5rem;
+			margin-bottom: 15px;
+			background: linear-gradient(to left, var(--primary), var(--secondary));
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+		}
+
+		.section-title p {
+			font-size: 1.2rem;
+			color: #b0b0b0;
+			max-width: 600px;
+			margin: 0 auto;
+		}
+
+		.games-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+			gap: 30px;
+		}
+
+		.game-card {
+			background: rgba(255, 255, 255, 0.05);
+			backdrop-filter: blur(10px);
+			border-radius: 15px;
+			overflow: hidden;
+			transition: all 0.3s ease;
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			cursor: pointer;
+		}
+
+		.game-card:hover {
+			transform: translateY(-10px);
+			box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+			border-color: var(--secondary);
+		}
+
+		.game-image {
+			height: 200px;
+			background-size: cover;
+			background-position: center;
+		}
+
+		.game-content {
+			padding: 20px;
+		}
+
+		.game-content h3 {
+			font-size: 1.5rem;
+			margin-bottom: 10px;
+		}
+
+		.game-content p {
+			color: #b0b0b0;
+			margin-bottom: 15px;
+			font-size: 0.9rem;
+		}
+
+		.game-meta {
+			display: flex;
+			justify-content: space-between;
+			color: #b0b0b0;
+			font-size: 0.9rem;
+			margin-bottom: 15px;
+		}
+
+		.game-rating {
+			color: gold;
+		}
+
+		.game-actions {
+			display: flex;
+			gap: 10px;
+			margin-top: 15px;
+		}
+
+		/* Features Section */
+		.features {
+			padding: 100px 0;
+		}
+
+		.features-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 30px;
+		}
+
+		.feature-card {
+			background: rgba(255, 255, 255, 0.05);
+			backdrop-filter: blur(10px);
+			border-radius: 15px;
+			padding: 30px;
+			text-align: center;
+			transition: all 0.3s ease;
+			border: 1px solid rgba(255, 255, 255, 0.1);
+		}
+
+		.feature-card:hover {
+			transform: translateY(-10px);
+			box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+			border-color: var(--secondary);
+		}
+
+		.feature-icon {
+			font-size: 40px;
+			margin-bottom: 20px;
+			background: linear-gradient(to left, var(--primary), var(--secondary));
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+		}
+
+		.feature-card h3 {
+			font-size: 1.5rem;
+			margin-bottom: 15px;
+		}
+
+		.feature-card p {
+			color: #b0b0b0;
+		}
+
+		/* Pricing Section */
+		.pricing {
+			padding: 100px 0;
+			background: rgba(26, 26, 46, 0.7);
+		}
+
+		.pricing-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 30px;
+		}
+
+		.pricing-card {
+			background: rgba(255, 255, 255, 0.05);
+			backdrop-filter: blur(10px);
+			border-radius: 15px;
+			padding: 40px 30px;
+			text-align: center;
+			transition: all 0.3s ease;
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			position: relative;
+			overflow: hidden;
+		}
+
+		.pricing-card.popular {
+			border-color: var(--accent);
+			transform: scale(1.05);
+		}
+
+		.popular-badge {
+			position: absolute;
+			top: 20px;
+			left: -30px;
+			background: var(--accent);
+			color: white;
+			padding: 5px 40px;
+			transform: rotate(-45deg);
+			font-size: 0.8rem;
+			font-weight: 600;
+		}
+
+		.pricing-card:hover {
+			transform: translateY(-10px);
+			box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+		}
+
+		.pricing-card.popular:hover {
+			transform: scale(1.05) translateY(-10px);
+		}
+
+		.price {
+			font-size: 3rem;
+			font-weight: 700;
+			margin: 20px 0;
+			background: linear-gradient(to left, var(--primary), var(--secondary));
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+		}
+
+		.price span {
+			font-size: 1rem;
+			color: #b0b0b0;
+		}
+
+		.pricing-features {
+			list-style: none;
+			margin: 30px 0;
+			text-align: right;
+		}
+
+		.pricing-features li {
+			padding: 10px 0;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+			display: flex;
+			align-items: center;
+			justify-content: flex-end;
+		}
+
+		.pricing-features li i {
+			color: var(--accent);
+			margin-right: 10px;
+		}
+
+		/* Testimonials */
+		.testimonials {
+			padding: 100px 0;
+		}
+
+		.testimonials-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 30px;
+		}
+
+		.testimonial-card {
+			background: rgba(255, 255, 255, 0.05);
+			backdrop-filter: blur(10px);
+			border-radius: 15px;
+			padding: 30px;
+			border: 1px solid rgba(255, 255, 255, 0.1);
+		}
+
+		.testimonial-text {
+			font-style: italic;
+			margin-bottom: 20px;
+			position: relative;
+		}
+
+		/* .testimonial-text::before {
+			content: "" ";
+            font-size: 4rem;
+			color: var(--accent);
+			opacity: 0.3;
+			position: absolute;
+			top: -20px;
+			right: -10px;
+		} */
+
+		.testimonial-author {
+			display: flex;
+			align-items: center;
+			gap: 15px;
+			justify-content: flex-end;
+		}
+
+		.author-avatar {
+			width: 50px;
+			height: 50px;
+			border-radius: 50%;
+			background: linear-gradient(to left, var(--primary), var(--secondary));
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-weight: bold;
+		}
+
+		.author-info {
+			text-align: right;
+		}
+
+		.author-info h4 {
+			margin-bottom: 5px;
+		}
+
+		.author-info p {
+			color: #b0b0b0;
+			font-size: 0.9rem;
+		}
+
+		/* CTA Section */
+		.cta {
+			padding: 100px 0;
+			text-align: center;
+			background: rgba(26, 26, 46, 0.7);
+		}
+
+		.cta-content {
+			max-width: 800px;
+			margin: 0 auto;
+		}
+
+		.cta h2 {
+			font-size: 2.5rem;
+			margin-bottom: 20px;
+		}
+
+		.cta p {
+			font-size: 1.2rem;
+			margin-bottom: 30px;
+			color: #b0b0b0;
+		}
+
+		/* Footer */
+		footer {
+			background: rgba(10, 10, 20, 0.95);
+			padding: 70px 0 30px;
+		}
+
+		.footer-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 40px;
+			margin-bottom: 50px;
+		}
+
+		.footer-col h3 {
+			font-size: 1.3rem;
+			margin-bottom: 20px;
+			position: relative;
+			padding-bottom: 10px;
+		}
+
+		.footer-col h3::after {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			right: 0;
+			width: 40px;
+			height: 3px;
+			background: var(--accent);
+		}
+
+		.footer-links {
+			list-style: none;
+		}
+
+		.footer-links li {
+			margin-bottom: 10px;
+		}
+
+		.footer-links a {
+			color: #b0b0b0;
+			text-decoration: none;
+			transition: all 0.3s ease;
+		}
+
+		.footer-links a:hover {
+			color: var(--accent);
+			padding-right: 5px;
+		}
+
+		.social-links {
+			display: flex;
+			gap: 15px;
+			margin-top: 20px;
+		}
+
+		.social-link {
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			background: rgba(255, 255, 255, 0.1);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: all 0.3s ease;
+		}
+
+		.social-link:hover {
+			background: var(--accent);
+			transform: translateY(-5px);
+		}
+
+		.copyright {
+			text-align: center;
+			padding-top: 30px;
+			border-top: 1px solid rgba(255, 255, 255, 0.1);
+			color: #b0b0b0;
+			font-size: 0.9rem;
+		}
+
+		/* Game Download Page */
+		.game-download {
+			padding: 150px 0 100px;
+			min-height: 100vh;
+		}
+
+		.game-download-content {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 50px;
+			align-items: center;
+		}
+
+		.game-download-image {
+			border-radius: 20px;
+			overflow: hidden;
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+		}
+
+		.game-download-image img {
+			width: 100%;
+			height: auto;
+			display: block;
+		}
+
+		.game-download-info h1 {
+			font-size: 2.5rem;
+			margin-bottom: 20px;
+		}
+
+		.game-download-info p {
+			font-size: 1.1rem;
+			margin-bottom: 30px;
+			color: #e0e0e0;
+		}
+
+		.game-download-meta {
+			display: flex;
+			gap: 20px;
+			margin-bottom: 30px;
+			flex-wrap: wrap;
+		}
+
+		.meta-item {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			background: rgba(255, 255, 255, 0.05);
+			padding: 10px 15px;
+			border-radius: 10px;
+		}
+
+		.meta-item i {
+			color: var(--accent);
+		}
+
+		.download-options {
+			display: flex;
+			gap: 15px;
+			flex-wrap: wrap;
+		}
+
+		.back-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			color: var(--light);
+			text-decoration: none;
+			margin-bottom: 30px;
+			transition: all 0.3s ease;
+		}
+
+		.back-btn:hover {
+			color: var(--accent);
+		}
+
+		/* Game Screenshots */
+		.game-screenshots {
+			margin-top: 50px;
+		}
+
+		.screenshots-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 15px;
+			margin-top: 20px;
+		}
+
+		.screenshot-item {
+			border-radius: 10px;
+			overflow: hidden;
+			height: 150px;
+			cursor: pointer;
+			transition: all 0.3s ease;
+		}
+
+		.screenshot-item:hover {
+			transform: scale(1.05);
+		}
+
+		.screenshot-item img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		/* System Requirements */
+		.system-requirements {
+			margin-top: 50px;
+			background: rgba(255, 255, 255, 0.05);
+			border-radius: 15px;
+			padding: 30px;
+		}
+
+		.requirements-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 30px;
+			margin-top: 20px;
+		}
+
+		.requirements-col h4 {
+			margin-bottom: 15px;
+			color: var(--accent);
+		}
+
+		.requirements-list {
+			list-style: none;
+		}
+
+		.requirements-list li {
+			padding: 8px 0;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+			display: flex;
+			justify-content: space-between;
+		}
+
+		/* Modal Styles */
+		.modal {
+			display: none;
+			position: fixed;
+			top: 0;
+			right: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0, 0, 0, 0.8);
+			z-index: 2000;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.modal-content {
+			background: rgba(26, 26, 46, 0.95);
+			border-radius: 15px;
+			padding: 40px;
+			width: 90%;
+			max-width: 500px;
+			text-align: center;
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+		}
+
+		.modal h2 {
+			margin-bottom: 20px;
+			color: var(--accent);
+		}
+
+		.modal p {
+			margin-bottom: 30px;
+			color: #e0e0e0;
+		}
+
+		.modal-btns {
+			display: flex;
+			gap: 15px;
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+
+		.close-modal {
+			position: absolute;
+			top: 20px;
+			left: 20px;
+			background: none;
+			border: none;
+			color: var(--light);
+			font-size: 24px;
+			cursor: pointer;
+		}
+
+		/* Responsive Design */
+		@media (max-width: 992px) {
+
+			.hero-content,
+			.game-download-content {
+				grid-template-columns: 1fr;
+				text-align: center;
+			}
+
+			.hero-text h1 {
+				font-size: 2.8rem;
+			}
+
+			.pricing-card.popular {
+				transform: scale(1);
+			}
+
+			.pricing-card.popular:hover {
+				transform: translateY(-10px);
+			}
+
+			.requirements-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		@media (max-width: 768px) {
+			.nav-menu {
+				display: none;
+				position: absolute;
+				top: 70px;
+				right: 0;
+				width: 100%;
+				background: rgba(26, 26, 46, 0.95);
+				backdrop-filter: blur(10px);
+				flex-direction: column;
+				padding: 20px;
+				text-align: center;
+				gap: 15px;
+				box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+			}
+
+			.nav-menu.active {
+				display: flex;
+			}
+
+			.menu-toggle {
+				display: block;
+			}
+
+			.header-actions {
+				display: none;
+			}
+
+			.hero-text h1 {
+				font-size: 2.2rem;
+			}
+
+			.section-title h2 {
+				font-size: 2rem;
+			}
+		}
+
+		@media (max-width: 576px) {
+			.hero {
+				padding: 150px 0 80px;
+			}
+
+			.hero-text h1 {
+				font-size: 1.8rem;
+			}
+
+			.btn {
+				padding: 8px 16px;
+				font-size: 14px;
+			}
+
+			.features,
+			.pricing,
+			.testimonials,
+			.cta,
+			.games {
+				padding: 70px 0;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<!-- Header -->
+	<header>
+		<div class="container header-container">
+			<div class="logo">
+				<div class="logo-icon">
+					<i class="fas fa-gamepad"></i>
+				</div>
+				<div class="logo-text">واي فاي للألعاب</div>
+			</div>
+
+			<div class="menu-toggle">
+				<i class="fas fa-bars"></i>
+			</div>
+
+			<ul class="nav-menu">
+				<li><a href="#home" class="nav-link">الرئيسية</a></li>
+				<li><a href="#games" class="nav-link">الألعاب</a></li>
+				<li><a href="#pricing" class="nav-link">الباقات</a></li>
+				<li><a href="#testimonials" class="nav-link">التوصيات</a></li>
+				<li><a href="#support" class="nav-link">الدعم</a></li>
+			</ul>
+
+			<div class="header-actions">
+				<button class="btn btn-outline" id="login-btn">تسجيل الدخول</button>
+				<button class="btn btn-primary" id="subscribe-btn">اشترك الآن</button>
+			</div>
+		</div>
+	</header>
+
+	<!-- Home Page -->
+	<section id="home" class="hero">
+		<div class="hero-bg"></div>
+		<div class="container hero-content">
+			<div class="hero-text">
+				<h1>اتصال فائق السرعة مصمم خصيصاً للاعبين</h1>
+				<p>استمتع بتجربة لعب خالية من التأخير مع شبكة الألعاب المخصصة لدينا. قلل زمن الانتقال، تخلص من التقطيع،
+					وسيطر على كل مباراة.</p>
+				<div class="hero-btns">
+					<button class="btn btn-primary" id="free-trial-btn">ابدأ التجربة المجانية</button>
+					<button class="btn btn-outline" id="view-packages-btn">عرض الباقات</button>
+				</div>
+			</div>
+			<div class="hero-image">
+				<div class="carousel">
+					<div class="carousel-inner">
+						<div class="carousel-item active"
+							style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+						</div>
+						<div class="carousel-item"
+							style="background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+						</div>
+						<div class="carousel-item"
+							style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+						</div>
+						<div class="carousel-item"
+							style="background-image: url('https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+						</div>
+					</div>
+					<div class="carousel-controls">
+						<div class="carousel-indicator active" data-index="0"></div>
+						<div class="carousel-indicator" data-index="1"></div>
+						<div class="carousel-indicator" data-index="2"></div>
+						<div class="carousel-indicator" data-index="3"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Games Section -->
+	<section id="games" class="games">
+		<div class="container">
+			<div class="section-title">
+				<h2>الألعاب المدعومة</h2>
+				<p>استمتع بأفضل تجربة لعب مع مجموعة واسعة من الألعاب الشهيرة</p>
+			</div>
+			<div class="games-grid">
+				<div class="game-card" data-game="gta">
+					<div class="game-image"
+						style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');">
+					</div>
+					<div class="game-content">
+						<h3>جراند ثيفت أوتو: سان أندرياس</h3>
+						<p>استمتع بلعب GTA San Andreas بدون أي تقطيع أو تأخير مع خوادمنا المخصصة</p>
+						<div class="game-meta">
+							<span class="game-rating">★★★★★</span>
+							<span>أكشن ومغامرة</span>
+						</div>
+						<div class="game-actions">
+							<button class="btn btn-primary btn-small download-game" data-game="gta">
+								<i class="fas fa-download"></i> تحميل
+							</button>
+							<button class="btn btn-outline btn-small view-details" data-game="gta">
+								<i class="fas fa-info-circle"></i> تفاصيل
+							</button>
+						</div>
+					</div>
+				</div>
+				<div class="game-card" data-game="pubg">
+					<div class="game-image"
+						style="background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');">
+					</div>
+					<div class="game-content">
+						<h3>ببجي</h3>
+						<p>انطلق في معارك البقاء مع اتصال مستقر وسريع للفوز بكل جولة</p>
+						<div class="game-meta">
+							<span class="game-rating">★★★★☆</span>
+							<span>معارك ملكية</span>
+						</div>
+						<div class="game-actions">
+							<button class="btn btn-primary btn-small download-game" data-game="pubg">
+								<i class="fas fa-download"></i> تحميل
+							</button>
+							<button class="btn btn-outline btn-small view-details" data-game="pubg">
+								<i class="fas fa-info-circle"></i> تفاصيل
+							</button>
+						</div>
+					</div>
+				</div>
+				<div class="game-card" data-game="fifa">
+					<div class="game-image"
+						style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');">
+					</div>
+					<div class="game-content">
+						<h3>فيفا 23</h3>
+						<p>تحدى أصدقائك في مباريات كرة القدم بأفضل اتصال ممكن</p>
+						<div class="game-meta">
+							<span class="game-rating">★★★★★</span>
+							<span>رياضي</span>
+						</div>
+						<div class="game-actions">
+							<button class="btn btn-primary btn-small download-game" data-game="fifa">
+								<i class="fas fa-download"></i> تحميل
+							</button>
+							<button class="btn btn-outline btn-small view-details" data-game="fifa">
+								<i class="fas fa-info-circle"></i> تفاصيل
+							</button>
+						</div>
+					</div>
+				</div>
+				<div class="game-card" data-game="cod">
+					<div class="game-image"
+						style="background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80');">
+					</div>
+					<div class="game-content">
+						<h3>كول أوف ديوتي</h3>
+						<p>انضم إلى المعارك بثقة مع اتصال منخفض التأخير</p>
+						<div class="game-meta">
+							<span class="game-rating">★★★★☆</span>
+							<span>تصويب تكتيكي</span>
+						</div>
+						<div class="game-actions">
+							<button class="btn btn-primary btn-small download-game" data-game="cod">
+								<i class="fas fa-download"></i> تحميل
+							</button>
+							<button class="btn btn-outline btn-small view-details" data-game="cod">
+								<i class="fas fa-info-circle"></i> تفاصيل
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Features Section -->
+	<section class="features">
+		<div class="container">
+			<div class="section-title">
+				<h2>لماذا تختار واي فاي للألعاب؟</h2>
+				<p>تكنولوجيتا المتطورة مصممة خصيصاً للاعبين الذين يطالبون بأفضل أداء.</p>
+			</div>
+			<div class="features-grid">
+				<div class="feature-card">
+					<div class="feature-icon">
+						<i class="fas fa-bolt"></i>
+					</div>
+					<h3>أقل زمن انتقال</h3>
+					<p>استمتع بزمن انتقال أقل من 10 مللي ثانية مع مسارات شبكة الألعاب المحسنة لدينا.</p>
+				</div>
+				<div class="feature-card">
+					<div class="feature-icon">
+						<i class="fas fa-shield-alt"></i>
+					</div>
+					<h3>حماية من هجمات DDoS</h3>
+					<p>ابق محمياً من الهجمات مع بنيتنا التحتية الأمنية ذات المستوى المؤسسي.</p>
+				</div>
+				<div class="feature-card">
+					<div class="feature-icon">
+						<i class="fas fa-globe-asia"></i>
+					</div>
+					<h3>خوادم في الشرق الأوسط</h3>
+					<p>الوصول إلى خوادم محسنة في أكثر من 10 مواقع في الشرق الأوسط لأفضل اتصال.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Pricing Section -->
+	<section id="pricing" class="pricing">
+		<div class="container">
+			<div class="section-title">
+				<h2>باقات الأسعار المرنة</h2>
+				<p>اختر الباقة التي تناسب احتياجاتك في الألعاب. جميع الباقات تشمل ميزاتنا الأساسية.</p>
+			</div>
+			<div class="pricing-grid">
+				<div class="pricing-card">
+					<h3>لاعب عادي</h3>
+					<div class="price">39.99<span>/شهرياً</span></div>
+					<ul class="pricing-features">
+						<li><i class="fas fa-check"></i> حتى 3 أجهزة</li>
+						<li><i class="fas fa-check"></i> 50+ موقع ألعاب</li>
+						<li><i class="fas fa-check"></i> حماية أساسية من DDoS</li>
+						<li><i class="fas fa-check"></i> دعم عملاء 24/7</li>
+					</ul>
+					<button class="btn btn-outline subscribe-plan" data-plan="basic">ابدأ الآن</button>
+				</div>
+				<div class="pricing-card popular">
+					<div class="popular-badge">الأكثر شيوعاً</div>
+					<h3>لاعب محترف</h3>
+					<div class="price">59.99<span>/شهرياً</span></div>
+					<ul class="pricing-features">
+						<li><i class="fas fa-check"></i> حتى 5 أجهزة</li>
+						<li><i class="fas fa-check"></i> 100+ موقع ألعاب</li>
+						<li><i class="fas fa-check"></i> حماية متقدمة من DDoS</li>
+						<li><i class="fas fa-check"></i> دعم عملاء ذو أولوية</li>
+						<li><i class="fas fa-check"></i> خيارات توجيه مخصصة</li>
+					</ul>
+					<button class="btn btn-primary subscribe-plan" data-plan="pro">ابدأ الآن</button>
+				</div>
+				<div class="pricing-card">
+					<h3>فريق النخبة</h3>
+					<div class="price">99.99<span>/شهرياً</span></div>
+					<ul class="pricing-features">
+						<li><i class="fas fa-check"></i> أجهزة غير محدودة</li>
+						<li><i class="fas fa-check"></i> جميع مواقع الألعاب</li>
+						<li><i class="fas fa-check"></i> أقصى حماية من DDoS</li>
+						<li><i class="fas fa-check"></i> دعم عملاء متميز 24/7</li>
+						<li><i class="fas fa-check"></i> خيارات توجيه متقدمة</li>
+						<li><i class="fas fa-check"></i> أدوات إدارة الفريق</li>
+					</ul>
+					<button class="btn btn-outline subscribe-plan" data-plan="elite">ابدأ الآن</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Testimonials -->
+	<section id="testimonials" class="testimonials">
+		<div class="container">
+			<div class="section-title">
+				<h2>ماذا يقول اللاعبون</h2>
+				<p>انضم إلى آلاف اللاعبين الراضين الذين غيروا تجربة لعبهم.</p>
+			</div>
+			<div class="testimonials-grid">
+				<div class="testimonial-card">
+					<div class="testimonial-text">
+						"منذ الانتقال إلى واي فاي للألعاب، انخفض زمن الانتقال في المباريات التنافسية من 60 مللي ثانية
+						إلى 12 مللي ثانية فقط. إنه يغير قواعد اللعب حرفياً!"
+					</div>
+					<div class="testimonial-author">
+						<div class="author-avatar">خالد</div>
+						<div class="author-info">
+							<h4>خالد العلي</h4>
+							<p>لاعب محترف في البطولات</p>
+						</div>
+					</div>
+				</div>
+				<div class="testimonial-card">
+					<div class="testimonial-text">
+						"الفرق مثل الليل والنهار. لا مزيد من تقطعات التأخير خلال اللحظات الحاسمة. يستحق كل فلس للاعبين
+						الجادين."
+					</div>
+					<div class="testimonial-author">
+						<div class="author-avatar">نورة</div>
+						<div class="author-info">
+							<h4>نورة السعد</h4>
+							<p>منشئة محتوى</p>
+						</div>
+					</div>
+				</div>
+				<div class="testimonial-card">
+					<div class="testimonial-text">
+						"كنت متشككاً في البداية، ولكن بعد تجربة النسخة المجانية، أصبحت مدمناً. دعم العملاء رائع أيضاً!"
+					</div>
+					<div class="testimonial-author">
+						<div class="author-avatar">فيصل</div>
+						<div class="author-info">
+							<h4>فيصل القحطاني</h4>
+							<p>لاعب تنافسي</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA Section -->
+	<section class="cta">
+		<div class="container">
+			<div class="cta-content">
+				<h2>مستعد لرفع مستوى لعبتك؟</h2>
+				<p>انضم إلى آلاف اللاعبين الذين قاموا بالفعل بتحسين تجربة لعبهم مع واي فاي للألعاب.</p>
+				<button class="btn btn-primary" id="cta-trial-btn">ابدأ تجربتك المجانية الآن</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- Footer -->
+	<footer id="support">
+		<div class="container">
+			<div class="footer-grid">
+				<div class="footer-col">
+					<h3>واي فاي للألعاب</h3>
+					<p>اتصال ألعاب متميز للاعبين الجادين حول العالم.</p>
+					<div class="social-links">
+						<a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+						<a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+						<a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+						<a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+					</div>
+				</div>
+				<div class="footer-col">
+					<h3>المنتجات</h3>
+					<ul class="footer-links">
+						<li><a href="#">شبكة VPN للألعاب</a></li>
+						<li><a href="#">حماية من DDoS</a></li>
+						<li><a href="#">حالة الخادم</a></li>
+						<li><a href="#">تحميل</a></li>
+					</ul>
+				</div>
+				<div class="footer-col">
+					<h3>الدعم</h3>
+					<ul class="footer-links">
+						<li><a href="#">مركز المساعدة</a></li>
+						<li><a href="#">اتصل بنا</a></li>
+						<li><a href="#">أدلة الإعداد</a></li>
+						<li><a href="#">مواقع الخوادم</a></li>
+					</ul>
+				</div>
+				<div class="footer-col">
+					<h3>الشركة</h3>
+					<ul class="footer-links">
+						<li><a href="#">معلومات عنا</a></li>
+						<li><a href="#">الوظائف</a></li>
+						<li><a href="#">المدونة</a></li>
+						<li><a href="#">الشركاء</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="copyright">
+				&copy; 2023 واي فاي للألعاب. جميع الحقوق محفوظة.
+			</div>
+		</div>
+	</footer>
+
+
+
+
+
+	<!-- Game Download Pages (Hidden by default) -->
+	<section id="game-download-page" class="game-download" style="display: none;">
+		<div class="container">
+			<a href="#" class="back-btn" id="back-to-home">
+				<i class="fas fa-arrow-right"></i>
+				العودة إلى الرئيسية
+			</a>
+			<div class="game-download-content">
+				<div class="game-download-image">
+					<img id="game-main-image" src="" alt="Game Image">
+				</div>
+				<div class="game-download-info">
+					<h1 id="game-title">عنوان اللعبة</h1>
+					<p id="game-description">وصف اللعبة</p>
+
+					<div class="game-download-meta">
+						<div class="meta-item">
+							<i class="fas fa-download"></i>
+							<span id="game-size">الحجم: 0 جيجابايت</span>
+						</div>
+						<div class="meta-item">
+							<i class="fas fa-calendar"></i>
+							<span id="game-release">الإصدار: 2023</span>
+						</div>
+						<div class="meta-item">
+							<i class="fas fa-gamepad"></i>
+							<span id="game-genre">النوع: أكشن</span>
+						</div>
+					</div>
+
+					<div class="download-options">
+						<button class="btn btn-primary" id="download-game-btn">
+							<i class="fas fa-download"></i>
+							تحميل اللعبة
+						</button>
+						<button class="btn btn-outline" id="game-setup-btn">
+							<i class="fas fa-cog"></i>
+							إعدادات اللعبة
+						</button>
+					</div>
+
+					<!-- Game Screenshots -->
+					<div class="game-screenshots">
+						<h3>لقطات من اللعبة</h3>
+						<div class="screenshots-grid" id="game-screenshots">
+							<!-- Screenshots will be added dynamically -->
+						</div>
+					</div>
+
+					<!-- System Requirements -->
+					<div class="system-requirements">
+						<h3>متطلبات النظام</h3>
+						<div class="requirements-grid">
+							<div class="requirements-col">
+								<h4>الحد الأدنى</h4>
+								<ul class="requirements-list" id="min-requirements">
+									<!-- Requirements will be added dynamically -->
+								</ul>
+							</div>
+							<div class="requirements-col">
+								<h4>المستحسن</h4>
+								<ul class="requirements-list" id="rec-requirements">
+									<!-- Requirements will be added dynamically -->
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+
+
+	<!-- Login Modal -->
+	<div id="login-modal" class="modal">
+		<div class="modal-content">
+			<button class="close-modal">&times;</button>
+			<h2>تسجيل الدخول</h2>
+			<p>أدخل بياناتك للوصول إلى حسابك</p>
+			<form id="login-form">
+				<input type="email" placeholder="البريد الإلكتروني" required
+					style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #444; background: rgba(255,255,255,0.1); color: white;">
+				<input type="password" placeholder="كلمة المرور" required
+					style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #444; background: rgba(255,255,255,0.1); color: white;">
+				<div class="modal-btns">
+					<button type="submit" class="btn btn-primary">تسجيل الدخول</button>
+					<button type="button" class="btn btn-outline close-modal">إلغاء</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<!-- Subscribe Modal -->
+	<div id="subscribe-modal" class="modal">
+		<div class="modal-content">
+			<button class="close-modal">&times;</button>
+			<h2>اشترك الآن</h2>
+			<p>اختر الباقة المناسبة لك واستمتع بتجربة لعب استثنائية</p>
+			<div class="modal-btns">
+				<button class="btn btn-primary subscribe-plan" data-plan="pro">باقة المحترف</button>
+				<button class="btn btn-outline subscribe-plan" data-plan="basic">باقة العادي</button>
+				<button class="btn btn-outline subscribe-plan" data-plan="elite">باقة النخبة</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Download Modal -->
+	<div id="download-modal" class="modal">
+		<div class="modal-content">
+			<button class="close-modal">&times;</button>
+			<h2>تحميل اللعبة</h2>
+			<p id="download-message">سيبدأ تحميل اللعبة الآن. تأكد من توفر مساحة كافية على جهازك.</p>
+			<div class="modal-btns">
+				<button class="btn btn-primary" id="confirm-download">تأكيد التحميل</button>
+				<button class="btn btn-outline close-modal">إلغاء</button>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		// Game data
+	
+		// Mobile menu toggle
+		document.querySelector('.menu-toggle').addEventListener('click', function () {
+			document.querySelector('.nav-menu').classList.toggle('active');
+		});
+
+		// Smooth scrolling for anchor links
+		document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+			anchor.addEventListener('click', function (e) {
+				e.preventDefault();
+				const targetId = this.getAttribute('href');
+				if (targetId !== '#') {
+					document.querySelector(targetId).scrollIntoView({
+						behavior: 'smooth'
+					});
+				}
+			});
+		});
+
+		// Header background on scroll
+		window.addEventListener('scroll', function () {
+			const header = document.querySelector('header');
+			if (window.scrollY > 100) {
+				header.style.background = 'rgba(26, 26, 46, 0.98)';
+			} else {
+				header.style.background = 'rgba(26, 26, 46, 0.95)';
+			}
+		});
+
+		// Image Carousel Functionality
+		document.addEventListener('DOMContentLoaded', function () {
+			const carouselItems = document.querySelectorAll('.carousel-item');
+			const indicators = document.querySelectorAll('.carousel-indicator');
+			let currentIndex = 0;
+			const intervalTime = 4000;
+
+			function showSlide(index) {
+				carouselItems.forEach(item => {
+					item.classList.remove('active');
+				});
+
+				indicators.forEach(indicator => {
+					indicator.classList.remove('active');
+				});
+
+				carouselItems[index].classList.add('active');
+				indicators[index].classList.add('active');
+
+				currentIndex = index;
+			}
+
+			function nextSlide() {
+				let nextIndex = (currentIndex + 1) % carouselItems.length;
+				showSlide(nextIndex);
+			}
+
+			indicators.forEach(indicator => {
+				indicator.addEventListener('click', function () {
+					const index = parseInt(this.getAttribute('data-index'));
+					showSlide(index);
+				});
+			});
+
+			let slideInterval = setInterval(nextSlide, intervalTime);
+
+			const carousel = document.querySelector('.carousel');
+			carousel.addEventListener('mouseenter', () => {
+				clearInterval(slideInterval);
+			});
+
+			carousel.addEventListener('mouseleave', () => {
+				slideInterval = setInterval(nextSlide, intervalTime);
+			});
+		});
+
+		// Modal functionality
+		const modals = document.querySelectorAll('.modal');
+		const loginBtn = document.getElementById('login-btn');
+		const subscribeBtn = document.getElementById('subscribe-btn');
+		const freeTrialBtn = document.getElementById('free-trial-btn');
+		const viewPackagesBtn = document.getElementById('view-packages-btn');
+		const ctaTrialBtn = document.getElementById('cta-trial-btn');
+		const downloadGameBtn = document.getElementById('download-game-btn');
+		const gameSetupBtn = document.getElementById('game-setup-btn');
+		const confirmDownloadBtn = document.getElementById('confirm-download');
+		const backToHomeBtn = document.getElementById('back-to-home');
+		const subscribePlanBtns = document.querySelectorAll('.subscribe-plan');
+		const gameCards = document.querySelectorAll('.game-card');
+		const downloadMessage = document.getElementById('download-message');
+		const downloadButtons = document.querySelectorAll('.download-game');
+		const viewDetailsButtons = document.querySelectorAll('.view-details');
+
+		let currentGame = 'gta';
+
+		function openModal(modalId) {
+			document.getElementById(modalId).style.display = 'flex';
+		}
+
+		function closeModals() {
+			modals.forEach(modal => {
+				modal.style.display = 'none';
+			});
+		}
+
+		// Function to load game data
+		function loadGameData(gameId) {
+			const game = gamesData[gameId];
+			if (!game) return;
+
+			currentGame = gameId;
+
+			document.getElementById('game-title').textContent = game.title;
+			document.getElementById('game-description').textContent = game.description;
+			document.getElementById('game-size').textContent = `الحجم: ${game.size}`;
+			document.getElementById('game-release').textContent = `الإصدار: ${game.release}`;
+			document.getElementById('game-genre').textContent = `النوع: ${game.genre}`;
+			document.getElementById('game-main-image').src = game.mainImage;
+			document.getElementById('game-main-image').alt = game.title;
+
+			// Load screenshots
+			const screenshotsContainer = document.getElementById('game-screenshots');
+			screenshotsContainer.innerHTML = '';
+			game.screenshots.forEach(screenshot => {
+				const screenshotItem = document.createElement('div');
+				screenshotItem.className = 'screenshot-item';
+				screenshotItem.innerHTML = `<img src="${screenshot}" alt="Screenshot">`;
+				screenshotsContainer.appendChild(screenshotItem);
+			});
+
+			// Load minimum requirements
+			const minRequirementsContainer = document.getElementById('min-requirements');
+			minRequirementsContainer.innerHTML = '';
+			game.minRequirements.forEach(req => {
+				const li = document.createElement('li');
+				li.textContent = req;
+				minRequirementsContainer.appendChild(li);
+			});
+
+			// Load recommended requirements
+			const recRequirementsContainer = document.getElementById('rec-requirements');
+			recRequirementsContainer.innerHTML = '';
+			game.recRequirements.forEach(req => {
+				const li = document.createElement('li');
+				li.textContent = req;
+				recRequirementsContainer.appendChild(li);
+			});
+
+			// Update download message
+			downloadMessage.textContent = `سيبدأ تحميل ${game.title} الآن. تأكد من توفر مساحة كافية على جهازك.`;
+		}
+
+		// Event listeners for buttons
+		loginBtn.addEventListener('click', () => openModal('login-modal'));
+		subscribeBtn.addEventListener('click', () => openModal('subscribe-modal'));
+		freeTrialBtn.addEventListener('click', () => openModal('subscribe-modal'));
+		viewPackagesBtn.addEventListener('click', () => {
+			document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+		});
+		ctaTrialBtn.addEventListener('click', () => openModal('subscribe-modal'));
+		downloadGameBtn.addEventListener('click', () => openModal('download-modal'));
+		gameSetupBtn.addEventListener('click', () => alert('سيتم فتح صفحة إعدادات اللعبة قريبًا'));
+		confirmDownloadBtn.addEventListener('click', () => {
+			const game = gamesData[currentGame];
+			alert(`بدأ تحميل ${game.title}. الرجاء الانتظار...`);
+			closeModals();
+		});
+		backToHomeBtn.addEventListener('click', (e) => {
+			e.preventDefault();
+			document.getElementById('game-download-page').style.display = 'none';
+			document.getElementById('home').style.display = 'block';
+		});
+
+		// Subscribe to plan buttons
+		subscribePlanBtns.forEach(btn => {
+			btn.addEventListener('click', function () {
+				const plan = this.getAttribute('data-plan');
+				alert(`شكراً لاشتراكك في باقة ${plan}. سيتم تحويلك إلى صفحة الدفع.`);
+				closeModals();
+			});
+		});
+
+		// Game cards - navigate to download page
+		gameCards.forEach(card => {
+			card.addEventListener('click', function () {
+				const gameId = this.getAttribute('data-game');
+				loadGameData(gameId);
+				document.getElementById('home').style.display = 'none';
+				document.getElementById('game-download-page').style.display = 'block';
+				// Scroll to top
+				window.scrollTo({ top: 0, behavior: 'smooth' });
+			});
+		});
+
+		// Download buttons on game cards
+		downloadButtons.forEach(btn => {
+			btn.addEventListener('click', function (e) {
+				e.stopPropagation(); // Prevent card click event
+				const gameId = this.getAttribute('data-game');
+				const game = gamesData[gameId];
+				alert(`سيبدأ تحميل ${game.title} الآن. في الموقع الحقيقي، سيبدأ التحميل مباشرة.`);
+			});
+		});
+
+		// View details buttons on game cards
+		viewDetailsButtons.forEach(btn => {
+			btn.addEventListener('click', function (e) {
+				e.stopPropagation(); // Prevent card click event
+				const gameId = this.getAttribute('data-game');
+				loadGameData(gameId);
+				document.getElementById('home').style.display = 'none';
+				document.getElementById('game-download-page').style.display = 'block';
+				// Scroll to top
+				window.scrollTo({ top: 0, behavior: 'smooth' });
+			});
+		});
+
+		// Close modals when clicking X or outside
+		document.querySelectorAll('.close-modal').forEach(btn => {
+			btn.addEventListener('click', closeModals);
+		});
+
+		window.addEventListener('click', (e) => {
+			if (e.target.classList.contains('modal')) {
+				closeModals();
+			}
+		});
+
+		// Login form submission
+		document.getElementById('login-form').addEventListener('submit', (e) => {
+			e.preventDefault();
+			alert('تم تسجيل الدخول بنجاح!');
+			closeModals();
+		});
+
+		// Navbar links - smooth scroll
+		document.querySelectorAll('.nav-link').forEach(link => {
+			link.addEventListener('click', function (e) {
+				e.preventDefault();
+				const targetId = this.getAttribute('href');
+				if (targetId && targetId !== '#') {
+					document.querySelector(targetId).scrollIntoView({
+						behavior: 'smooth'
+					});
+				}
+				// Close mobile menu if open
+				document.querySelector('.nav-menu').classList.remove('active');
+			});
+		});
+	</script>
+	<script src="script.js"></script>
+</body>
+
+</html>
